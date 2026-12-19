@@ -36,20 +36,33 @@ The investigation proceeds in flexible iterations. Each iteration helps the rese
 
 The researcher can refine the scope, challenge an interpretation, or select a new direction at any point.
 
+## Persistent Memory
+
+Maintain a compact Markdown memory file at `.cs-research-probe/memory.md` in the research workspace. Load relevant findings when the researcher invokes the skill again. Organize findings and open clues by research topic.
+
+Save changes to the findings and the queue at useful checkpoints, including the removal of resolved or obsolete clues. Retain the finding, its important qualifications, and a short reference to supporting evidence. Distinguish observations, deductions, interpretations, and hypotheses when the distinction matters.
+
+Revise existing entries as understanding changes. Merge related findings and remove redundant or obsolete entries. Preserve important contradictory evidence and the reason for significant revisions. Aim for one or two sentences per finding. Summarize accumulated entries and merge overlapping topics when appropriate. Refer to detailed evidence in its source artifacts. For findings from a discussion, retain enough context to recover the reasoning.
+
+The memory should help the researcher resume a discussion or connect a new input with earlier findings.
+
 ## Dynamic Investigation Queue
 
-Maintain a lightweight queue of research questions and investigation avenues. Update the queue as the investigation develops.
+Maintain a short, prioritized queue of clues that can improve understanding of the current input.
 
-| Priority | Avenue | Status |
-| --- | --- | --- |
-| High | Explain an unexpected latency increase | In progress |
-| Medium | Examine the measurement method | Pending |
-| Medium | Compare behavior across workloads | Pending |
-| Low | Explore implications for the system architecture | Pending |
+| Priority | Clue | State | Next check |
+| --- | --- | --- | --- |
+| High | Unexpected latency increase under contention | In progress | Examine the lock wait times |
+| High | Possible measurement error | Ready | Examine the timing method |
+| Medium | A workload-specific effect | Blocked | Obtain results from another workload |
 
-New evidence can change the relative importance of these avenues. For example, a flaw in the measurement method can affect the interpretation of all other results. The agent can give this flaw a higher priority.
+Each clue needs a concrete reason to investigate and a useful next check or evidence requirement. Prioritize clues by relevance, scientific interest, expected information gain, uncertainty, and investigation cost.
 
-Add new avenues, reorder existing ones, merge related questions, or close questions that no longer warrant investigation. Show the queue to the researcher when it helps guide the discussion.
+New evidence can change the priorities. For example, a flaw in the measurement method can affect the interpretation of other results. Increase the priority of that clue when appropriate.
+
+Reassess the queue as evidence changes. Merge related clues. Remove resolved, superseded, irrelevant, or low-value clues. Record useful findings in the memory before closing a clue. Retain blocked clues when the missing evidence or researcher decision matters.
+
+Aim for up to five open clues per topic. Keep more only when each contributes distinct value. Persist worthwhile unresolved clues in the memory file so the researcher can resume an investigation. Reassess them when a later invocation supplies new context. Show the queue when it helps guide the discussion.
 
 ## Collaborative Ideation
 

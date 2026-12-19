@@ -21,7 +21,51 @@ Adapt these activities to the question and the available evidence.
 
 Move between these activities as necessary. A focused conceptual question can require only a direct explanation.
 
-If several avenues emerge, keep a short investigation queue for the current discussion. Update its priorities and statuses as the investigation progresses. Show the queue when it helps the researcher select an avenue.
+## Research State
+
+Keep persistent state in `.cs-research-probe/memory.md` in the research workspace. Use the project directory that the researcher specifies. Otherwise, use the current repository root or working directory if there is no repository.
+
+Read the file at the start of each invocation if it exists. Use the entries relevant to the current input. Group entries by research topic so the researcher can revisit different investigations.
+
+At each useful checkpoint, save changes to the findings and queue, including resolved or removed clues. If the file does not exist, create its directory and the file only when there is something worth retaining. Read the latest file before updating it and merge relevant changes. Preserve entries for other topics and any notes that the researcher asks to retain.
+
+Use this compact structure for each topic.
+
+```markdown
+## Topic: [specific research question or idea]
+
+### Findings
+- [Type] [Finding and important conditions]. Evidence: [source or discussion reference].
+
+### Open clues
+- [Priority] [State] [Specific clue]. Value: [why it matters]. Next: [useful check or missing evidence].
+```
+
+### Persistent Memory
+
+Retain findings that can help a future investigation. These can include explanations, important observations, useful ideas, negative results, and unresolved assumptions that affect the findings.
+
+- Identify each finding as an observation, deduction, interpretation, or hypothesis when the distinction matters.
+- Give a short reference to the evidence, such as a file and line, paper, experiment, worked example, or earlier discussion.
+- Keep useful qualifications and uncertainty. Preserve conflicting evidence when the researcher cannot yet resolve it.
+- Update existing entries when understanding changes. Merge related findings and retain the reason for a significant revision.
+- Remove redundant or obsolete entries. Keep a brief synthesis when several entries support the same conclusion.
+
+Aim for one or two concise sentences per finding. Summarize accumulated entries when they become difficult to scan. Merge overlapping topics when their findings concern the same question. Keep detailed evidence in its source artifacts and refer to it. If the evidence comes from the discussion alone, keep enough context to recover the reasoning.
+
+### Dynamic Clue Queue
+
+Keep a short queue of specific clues that could improve understanding of the current input. A clue must have a clear reason for investigation and a useful next check or a specific evidence requirement.
+
+- Consider relevance, scientific interest, expected information gain, uncertainty, and investigation cost.
+- Mark each clue as high or medium priority and as ready, in progress, or blocked.
+- Reassess the queue when evidence changes or an investigation reaches a checkpoint.
+- Merge clues that address the same question. Remove resolved, superseded, irrelevant, or low-value clues.
+- Record any useful findings from a closed clue in the persistent memory before removing it.
+
+Aim for up to five open clues per topic. Keep fewer when the evidence supports fewer. Retain extra clues only when each has distinct value. Keep a blocked clue only when the missing evidence or researcher decision is important.
+
+Persist unresolved clues that are worth revisiting. On a later invocation, reassess them against the current input before resuming work. A previously paused clue is ready if its next check is still useful and feasible. Show the queue when it helps the researcher choose what to explore.
 
 ## Scientific Reasoning
 
