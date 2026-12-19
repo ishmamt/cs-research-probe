@@ -1,6 +1,6 @@
 # cs-research-probe
 
-A Codex skill for computer science research. Use it to develop preliminary ideas, examine hypotheses, understand technical mechanisms, and investigate unexpected findings.
+An agent skill for computer science research. It supports Codex and Claude Code. Use it to develop preliminary ideas, examine hypotheses, understand technical mechanisms, and investigate unexpected findings.
 
 Each invocation is a focused research discussion. You supply the input and guide the research direction. The skill helps you reason about it, examine relevant evidence, and identify promising questions.
 
@@ -13,21 +13,25 @@ Each invocation is a focused research discussion. You supply the input and guide
 
 ## Installation
 
-You need Codex with skill support. This repository contains skill instructions and reference documents. It requires no build step or additional software.
+You need Codex or Claude Code with skill support. This repository contains skill instructions and reference documents. It requires no build step or additional software.
 
-Clone or download this repository. Copy `SKILL.md` and the `references/` directory into a folder named `cs-research-probe` in one of the following Codex skill locations.
+Clone or download this repository. Copy `SKILL.md` and the `references/` directory into a folder named `cs-research-probe` in the skill location for your agent.
 
-| Scope | Installation directory |
-| --- | --- |
-| All projects | `~/.agents/skills/cs-research-probe/` |
-| One project | `.agents/skills/cs-research-probe/` in the project root |
+| Agent | All projects | One project (relative to the project root) |
+| --- | --- | --- |
+| Codex | `~/.agents/skills/cs-research-probe/` | `.agents/skills/cs-research-probe/` |
+| Claude Code | `~/.claude/skills/cs-research-probe/` | `.claude/skills/cs-research-probe/` |
 
-For example, run these commands from the downloaded repository to install the skill for all your projects.
+Run the following commands from the downloaded repository to install the skill for all your projects. Select the destination for your agent.
 
 **macOS or Linux**
 
 ```sh
+# Codex
 skill_dir="$HOME/.agents/skills/cs-research-probe"
+# Claude Code: use this destination instead
+# skill_dir="$HOME/.claude/skills/cs-research-probe"
+
 mkdir -p "$skill_dir"
 cp SKILL.md "$skill_dir/"
 cp -R references "$skill_dir/"
@@ -36,21 +40,35 @@ cp -R references "$skill_dir/"
 **Windows (PowerShell)**
 
 ```powershell
+# Codex
 $skillDir = Join-Path $HOME '.agents\skills\cs-research-probe'
+# Claude Code: use this destination instead
+# $skillDir = Join-Path $HOME '.claude\skills\cs-research-probe'
+
 New-Item -ItemType Directory -Path $skillDir -Force | Out-Null
 Copy-Item -LiteralPath 'SKILL.md' -Destination $skillDir
 Copy-Item -LiteralPath 'references' -Destination $skillDir -Recurse -Force
 ```
 
-If the skill does not appear in Codex, restart Codex. See the [official skill documentation](https://developers.openai.com/codex/skills) for more information.
+If the skill does not appear, restart your agent. See the [Codex skill documentation](https://developers.openai.com/codex/skills) or the [Claude Code skill documentation](https://code.claude.com/docs/en/skills).
 
 ## Usage
 
-Open Codex in your research workspace and invoke `$cs-research-probe` with your input or question.
+Open your agent in the research workspace. Invoke the skill with your input or question.
+
+**Codex**
 
 ```text
 $cs-research-probe Explain why this scheduling algorithm might increase tail latency.
 ```
+
+**Claude Code**
+
+```text
+/cs-research-probe Explain why this scheduling algorithm might increase tail latency.
+```
+
+The following examples show other research questions. Use the invocation prefix for your agent.
 
 ```text
 $cs-research-probe Help me develop this research idea. Explore its potential
@@ -88,7 +106,7 @@ The [settings reference](references/invocation-settings.md) explains the selecti
 
 The skill stores useful findings and unresolved clues in `.cs-research-probe/memory.md` inside your research workspace. It groups entries by topic, updates earlier findings as evidence changes, and removes obsolete clues.
 
-Memory has three modes.
+Both agents use the same workspace memory file. The following modes control this skill's research state.
 
 - **Read/write** resumes previous findings and updates the file at research checkpoints.
 - **Read-only** retrieves previous findings without modifying the file.
@@ -98,10 +116,10 @@ The memory can contain unpublished research ideas and results. This repository i
 
 ## Optional integrations
 
-The skill uses existing Codex capabilities for code inspection, source searches, calculations, and other relevant investigations. Tool availability depends on your Codex environment.
+The skill uses the host agent's capabilities for code inspection, source searches, calculations, and other relevant investigations. Tool availability depends on your agent and its configuration.
 
-- `$cs-lit-review` supports deeper literature reviews if you install that skill.
-- `$ste-writing` supports concise technical writing if you install that skill. The base skill includes simple writing guidance for other environments.
+- The `cs-lit-review` skill supports deeper literature reviews when it and its research tools are available.
+- The `ste-writing` skill supports concise technical writing when available. The base skill includes simple writing guidance for other environments.
 
 ## Contributing
 

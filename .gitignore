@@ -4,6 +4,9 @@
 # Local agent settings and installed copies of this skill
 .codex/
 .agents/skills/cs-research-probe/
+.claude/skills/cs-research-probe/
+.claude/settings.local.json
+CLAUDE.local.md
 
 # Local environment files and credentials
 .env

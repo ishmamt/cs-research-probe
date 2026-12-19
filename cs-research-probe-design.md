@@ -95,7 +95,7 @@ When an experiment can reduce an important uncertainty, the agent can propose it
 
 The agent can implement and run feasible experiments with the researcher's authorization. It examines the results and incorporates them into the subsequent discussion.
 
-Use `$cs-lit-review` when the researcher needs a deeper examination of prior work, novelty, or existing scientific evidence. The need for a literature review depends on the research question and the researcher's preferences.
+Use the `cs-lit-review` skill when available and the researcher needs a deeper examination of prior work, novelty, or existing scientific evidence. The need for a literature review depends on the research question and the researcher's preferences.
 
 ## Research Checkpoints
 

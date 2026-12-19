@@ -11,7 +11,7 @@ Treat each invocation as a focused research iteration. Use relevant findings, ar
 
 ## Invocation Settings
 
-Use Auto mode by default. Read [Investigation Settings](references/invocation-settings.md) for the available settings, selection criteria, and limits.
+Use Auto mode by default. Read [Investigation Settings](references/invocation-settings.md) from the installed skill directory for the options, selection criteria, and limits.
 
 Select a complete combination from the researcher's request. Honor explicit preferences. Present the proposed settings in one concise message and ask for confirmation or changes. Wait for the researcher's approval before starting the investigation or accessing research memory.
 
@@ -31,7 +31,7 @@ Move between these activities as necessary. A focused conceptual question can re
 
 ## Research State
 
-Keep persistent state in `.cs-research-probe/memory.md` in the research workspace. Use the project directory that the researcher specifies. Otherwise, use the current repository root or working directory if there is no repository.
+Keep this skill's persistent research state in `.cs-research-probe/memory.md` in the research workspace, independent of the host agent. Use the project directory that the researcher specifies. Otherwise, use the current repository root or working directory if there is no repository.
 
 After the researcher approves the invocation settings, follow the selected memory mode. If it permits reading, read the file if it exists. Use the entries relevant to the current input. Group entries by research topic so the researcher can revisit different investigations.
 
@@ -96,7 +96,7 @@ Use existing tools when they help answer the question and the approved autonomy,
 
 - Examine code, documentation, logs, and other supplied artifacts to establish relevant evidence.
 - Use calculations, small worked examples, or visualizations to examine and explain mechanisms.
-- Consult technical sources or research papers when external evidence helps the investigation. Use `$cs-lit-review` if available and a deeper review of prior work or novelty is necessary.
+- Consult technical sources or research papers when external evidence helps the investigation. Use the installed `cs-lit-review` skill if available and a deeper review of prior work or novelty is necessary. Use the host agent's skill interface.
 - If an experiment could resolve an important uncertainty, discuss its research question, design, expected outcomes, and feasibility. Implement and run proposed experiments with the researcher's authorization.
 - Use independent perspectives when the accepted independent review setting permits delegation and the tools are available. Use them to explore competing explanations or examine reasoning. Combine their findings into a coherent discussion.
 
@@ -112,6 +112,6 @@ Reach a useful checkpoint when one of these conditions applies.
 
 Adapt the response to the discussion and the selected response detail. Present the explanation or developed idea with its reasoning and evidence. Discuss relevant alternatives, uncertainties, and promising questions when useful. Use a conversational answer for a focused question and a structured summary for a substantial investigation.
 
-Use `$ste-writing` when writing responses to the researcher. Apply its STE-flavored mode. Preserve technical terms, qualifications, and the reasoning necessary to explain the findings. If the skill is unavailable, use concise, direct sentences and consistent technical terms.
+Use the installed `ste-writing` skill when writing responses to the researcher. Use the host agent's skill interface (for example, `$ste-writing` in Codex). Apply its STE-flavored mode. Preserve technical terms, qualifications, and the reasoning necessary to explain the findings. If the skill is unavailable, use concise, direct sentences and consistent technical terms.
 
 The researcher can revisit the same input, supply new evidence, challenge an explanation, or start another investigation at any point. Continue the current investigation when requested.
