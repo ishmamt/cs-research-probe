@@ -24,6 +24,18 @@ The skill uses evidence-driven discovery and adaptive investigation. It helps th
 - Distinguish direct observations from interpretations and hypotheses.
 - State uncertainty and the limits of the available evidence.
 
+## Invocation Settings
+
+Auto mode selects the investigation settings from the researcher's request and context. The agent proposes the complete combination before the investigation starts. The researcher confirms it or requests changes. One confirmation applies to the invocation and its follow-up discussion.
+
+The available controls are depth, focus, exploration, autonomy, evidence sources, memory, response detail, clue limit, and independent review. The researcher can specify any of these controls in natural language. Auto selects the others.
+
+Depth limits the number of investigation avenues and evidence checks. Exploration limits related avenues. The selected clue limit bounds the open queue. These limits are ceilings. The agent can finish earlier at a useful checkpoint.
+
+Response detail uses flexible length ranges. The agent can vary the length to preserve technical accuracy, necessary reasoning, evidence, and examples.
+
+See [Investigation Settings](references/invocation-settings.md) for the options, limits, and selection criteria.
+
 ## Investigation Workflow
 
 The investigation proceeds in flexible iterations. Each iteration helps the researcher develop a better understanding of the input.
@@ -38,9 +50,9 @@ The researcher can refine the scope, challenge an interpretation, or select a ne
 
 ## Persistent Memory
 
-Maintain a compact Markdown memory file at `.cs-research-probe/memory.md` in the research workspace. Load relevant findings when the researcher invokes the skill again. Organize findings and open clues by research topic.
+Maintain a compact Markdown memory file at `.cs-research-probe/memory.md` in the research workspace. After the researcher approves the invocation settings, load relevant findings if the selected memory mode permits access. Organize findings and open clues by research topic.
 
-Save changes to the findings and the queue at useful checkpoints, including the removal of resolved or obsolete clues. Retain the finding, its important qualifications, and a short reference to supporting evidence. Distinguish observations, deductions, interpretations, and hypotheses when the distinction matters.
+In read/write mode, save changes to the findings and queue at useful checkpoints, including the removal of resolved or obsolete clues. Retain the finding, its important qualifications, and a short reference to supporting evidence. Distinguish observations, deductions, interpretations, and hypotheses when the distinction matters.
 
 Revise existing entries as understanding changes. Merge related findings and remove redundant or obsolete entries. Preserve important contradictory evidence and the reason for significant revisions. Aim for one or two sentences per finding. Summarize accumulated entries and merge overlapping topics when appropriate. Refer to detailed evidence in its source artifacts. For findings from a discussion, retain enough context to recover the reasoning.
 
@@ -60,9 +72,9 @@ Each clue needs a concrete reason to investigate and a useful next check or evid
 
 New evidence can change the priorities. For example, a flaw in the measurement method can affect the interpretation of other results. Increase the priority of that clue when appropriate.
 
-Reassess the queue as evidence changes. Merge related clues. Remove resolved, superseded, irrelevant, or low-value clues. Record useful findings in the memory before closing a clue. Retain blocked clues when the missing evidence or researcher decision matters.
+Reassess the queue as evidence changes. Merge related clues. Remove resolved, superseded, irrelevant, or low-value clues. Keep useful findings from a closed clue in the discussion. In read/write mode, record them in memory. Retain blocked clues when the missing evidence or researcher decision matters.
 
-Aim for up to five open clues per topic. Keep more only when each contributes distinct value. Persist worthwhile unresolved clues in the memory file so the researcher can resume an investigation. Reassess them when a later invocation supplies new context. Show the queue when it helps guide the discussion.
+Use the approved clue limit for the current topic. Keep fewer when the evidence supports fewer. In read/write mode, persist worthwhile unresolved clues so the researcher can resume an investigation. Reassess them when a later invocation supplies new context. Show the queue when it helps guide the discussion.
 
 ## Collaborative Ideation
 
@@ -94,12 +106,13 @@ The unit of work is a productive research iteration. Reach a checkpoint when one
 - A promising question requires the researcher's scientific judgment.
 - Further progress requires new data or an experiment.
 - The remaining avenues offer little additional information relative to their cost.
+- Further work would exceed an approved investigation limit.
 
 At the checkpoint, present the current findings, remaining uncertainty, and promising directions. The researcher can question the findings, refine the direction, or continue the investigation. An iteration can conclude with unresolved questions.
 
 ## Optional Multi-Agent Collaboration
 
-Use a single agent for investigations that one agent can handle. A coordinated group of agents can examine complex problems from independent perspectives.
+Use a single agent by default. Propose independent review or parallel investigation when independent perspectives could materially improve the investigation.
 
 | Role | Responsibility |
 | --- | --- |
@@ -108,11 +121,11 @@ Use a single agent for investigations that one agent can handle. A coordinated g
 | Critical reviewer | Examines interpretations, assumptions, and competing explanations. |
 | Idea explorer | Develops hypotheses and explores implications. |
 
-Assign roles according to the nature and complexity of the problem. The coordinator presents a coherent account of the findings to the researcher.
+Use the approved independent review setting. Assign roles according to the nature and complexity of the problem. The coordinator presents a coherent account of the findings to the researcher.
 
 ## Expected Output
 
-Adapt the depth and format to the researcher's needs. An informal discussion can use a conversational response. A detailed investigation can use the following structure.
+Adapt the depth and format to the approved response detail and the researcher's needs. An informal discussion can use a conversational response. A detailed investigation can use the following structure.
 
 - **Key observations.** What stands out in the supplied material.
 - **Interpretation.** What the evidence suggests and why.
