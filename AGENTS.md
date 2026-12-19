@@ -2,38 +2,38 @@
 
 ## Project Structure & Module Organization
 
-This repository develops a research skill that helps researchers explore ideas, interpret evidence, and plan investigations.
+This repository contains a Codex skill for research discussion and targeted investigation.
 
-- `README.md` introduces the project.
-- `cs-research-probe-design.md` describes the research principles, investigation workflow, prioritization, collaboration, and expected outputs.
+- `SKILL.md` is the main skill entrypoint. It defines scientific reasoning, investigation, memory, and researcher control.
+- `references/invocation-settings.md` defines the options, selection criteria, and limits for each invocation.
+- `cs-research-probe-design.md` describes the research principles and intended behavior.
+- `README.md` explains installation and use.
 
-The project is currently at the design stage. There are no source, test, or asset directories.
+Research state belongs to the user's research workspace in `.cs-research-probe/memory.md`.
 
-## Development Commands
+## Development & Validation
 
-No build system, package manager, or runtime is configured. Use these Git commands when contributing:
+The skill consists of Markdown instructions and references. There is no build system or automated test suite.
 
-- `git status --short` identifies modified and untracked files.
-- `git diff` reviews changes to tracked files.
-- `git diff --check` checks tracked changes for whitespace errors.
-- `git diff --cached --check` checks staged changes before committing.
+- Run `git status --short` to examine local changes.
+- Run `git diff --check` to check whitespace in tracked changes.
+- If the skill-creator tools are available, run `python path/to/skill-creator/scripts/quick_validate.py .` to check the skill format.
+- If the STE lint tool is available, run `python path/to/ste-writing/ste-lint.py SKILL.md references/invocation-settings.md` to check the prose.
 
-## Writing Style & Naming Conventions
+## Writing & Naming Conventions
 
-Use Markdown with descriptive headings, concise paragraphs, and parallel list items. Prefer lowercase, hyphen-separated names for design documents, such as `cs-research-probe-design.md`. Keep standard repository filenames uppercase where applicable.
+Use clear Markdown headings, concise sentences, consistent research terms, and lowercase, hyphen-separated reference filenames. Use STE-flavored technical English where possible. Preserve technical qualifications and the distinction between observations, deductions, interpretations, and hypotheses.
 
-Use consistent research terminology throughout the documents. Distinguish observations, interpretations, and hypotheses. State uncertainties explicitly and keep examples grounded in plausible research scenarios.
+Update the settings reference and design document when changes affect the behavior they describe. Keep the README accurate for public users.
 
-## Testing Guidelines
+## Behavioral Checks
 
-There is no automated test framework or coverage requirement. Review changes for Markdown rendering, internal consistency, and broken references. Walk through representative research inputs, including hypotheses, experiment results, and logs, to verify that proposed workflow changes support evidence-driven investigation and researcher control.
+Walk through representative prompts for a conceptual explanation, preliminary idea, hypothesis, and experimental finding. Make sure Auto mode proposes all settings and waits for confirmation before investigation. Check that memory modes, evidence scope, investigation limits, and clue limits affect behavior as documented.
 
-## Commit & Pull Request Guidelines
+Use synthetic or public examples. Keep local research memory, unpublished findings, credentials, and personal configuration out of commits.
 
-Git history currently contains an initial commit only. Use short, descriptive commit subjects in the imperative mood, such as “Clarify investigation priorities.” Keep changes focused.
+## Commits & Pull Requests
 
-For pull requests, summarize the change, explain its rationale, describe how the revised workflow was reviewed, and link related issues when available. Include examples when they clarify changes in research behavior.
+Use short, imperative commit subjects. Recent subjects include “Add persistent research memory and clue queue” and “Add automatic investigation settings and limits.”
 
-## Research Design
-
-Preserve the researcher's authority over scientific decisions. Keep investigations adaptive, consider competing explanations, and prioritize avenues by relevance, uncertainty, and expected information gain. Propose and conduct experiments in accordance with the researcher's authorization. Use literature review when the research question warrants it.
+Keep changes focused. In pull requests, explain the reason for the change, describe the behavioral checks, and link related issues when available.

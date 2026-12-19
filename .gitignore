@@ -1,0 +1,32 @@
+# Local research state (findings and investigation queues)
+.cs-research-probe/
+
+# Local agent settings and installed copies of this skill
+.codex/
+.agents/skills/cs-research-probe/
+
+# Local environment files and credentials
+.env
+.env.*
+!.env.example
+!.env.sample
+.aws/
+
+# Python environments and caches from local validation
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Editor and operating system files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+Desktop.ini
