@@ -121,7 +121,16 @@ Use a single agent by default. Propose independent review, parallel investigatio
 | Critical reviewer | Examines interpretations, assumptions, and competing explanations. |
 | Idea explorer | Develops hypotheses and explores implications. |
 
-Use the approved independent review setting. Assign roles according to the nature and complexity of the problem. In swarm mode, three to five workers investigate complementary perspectives and review each other's findings. Limit collaboration to two rounds. The coordinator allocates the shared investigation budget and manages the clue queue and research memory. The coordinator combines the findings, preserves important disagreements, and presents a coherent account to the researcher.
+Use the approved independent review setting. Assign roles according to the nature and complexity of the problem.
+
+Swarm collaboration uses three to five workers in addition to the coordinator. The coordinator allocates the approved investigation budget across the group. Limit collaboration to two rounds.
+
+1. **Independent investigation.** Workers examine complementary perspectives and report evidence, reasoning, and uncertainties.
+2. **Mutual review.** Workers examine relevant findings from the first round. They challenge assumptions, resolve conflicts where possible, and refine explanations.
+
+The coordinator can relay findings when workers cannot communicate directly. End collaboration when further work offers little value. The coordinator manages the clue queue and research memory according to the approved settings. Preserve important disagreements and present a coherent account to the researcher.
+
+See the [independent review settings](references/invocation-settings.md#independent-review) for worker limits and selection criteria.
 
 ## Expected Output
 

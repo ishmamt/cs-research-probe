@@ -102,7 +102,29 @@ Specify any preferences in natural language. Auto mode selects the remaining set
 
 The [settings reference](references/invocation-settings.md) explains the selection criteria and investigation limits. The response length ranges are flexible to preserve technical accuracy and necessary explanations.
 
-Swarm mode uses three to five workers for up to two rounds of investigation and mutual review. The coordinator manages the shared investigation budget, clue queue, and memory. Swarm requires the researcher's approval and available delegation tools.
+### Multi-agent investigation
+
+The independent review setting controls how many agents take part in an investigation.
+
+| Mode | Workers | Collaboration |
+| --- | ---: | --- |
+| Off | 0 | The main agent handles the question. |
+| Reviewer | 1 | A reviewer examines the reasoning and competing explanations. |
+| Parallel | 2–3 | Investigators examine distinct questions independently. |
+| Swarm | 3–5 | Workers examine complementary questions and review each other's findings. |
+
+Use swarm for complex questions where interaction between scientific perspectives can improve the explanation. Auto mode can propose swarm when the available delegation tools support it. You can also request it explicitly.
+
+```text
+$cs-research-probe Critique this distributed cache design under skewed
+workloads. Use deep depth and a swarm of four workers.
+```
+
+In Claude Code, use `/cs-research-probe` with the same request. Confirm the proposed settings before the investigation starts.
+
+The coordinator assigns questions and combines the findings. The swarm can use up to two rounds. Workers first investigate independently. If useful, they then review and refine each other's findings. The approved investigation budget applies to the whole group. For example, deep depth allows up to five avenues and twelve evidence checks across the coordinator and workers.
+
+The coordinator retains important disagreements, manages the clue queue, and updates memory according to the approved settings. If the available tools cannot support swarm, the agent proposes a compatible mode.
 
 ## Research memory
 
