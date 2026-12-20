@@ -31,7 +31,7 @@ Keep the common skill files compatible with both hosts. Use the supported skill 
 
 ## Behavioral Checks
 
-Walk through representative prompts for a conceptual explanation, preliminary idea, hypothesis, and experimental finding. Test both hosts when available. Make sure Auto mode proposes all settings and waits for confirmation before investigation. Check that memory modes, evidence scope, investigation limits, and clue limits affect behavior as documented.
+Walk through representative prompts for a conceptual explanation, preliminary idea, hypothesis, and experimental finding. Test both hosts when available. Make sure Auto mode proposes all settings and waits for confirmation before investigation. Check that memory modes, evidence scope, investigation limits, and clue limits affect behavior as documented. For swarm mode, check the combined investigation budget, worker and round limits, and coordinator control of persistent state.
 
 Use synthetic or public examples. Keep local research memory, unpublished findings, credentials, and personal configuration out of commits.
 

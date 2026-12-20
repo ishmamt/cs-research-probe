@@ -112,7 +112,7 @@ At the checkpoint, present the current findings, remaining uncertainty, and prom
 
 ## Optional Multi-Agent Collaboration
 
-Use a single agent by default. Propose independent review or parallel investigation when independent perspectives could materially improve the investigation.
+Use a single agent by default. Propose independent review, parallel investigation, or swarm collaboration when multiple scientific perspectives could improve the investigation.
 
 | Role | Responsibility |
 | --- | --- |
@@ -121,7 +121,7 @@ Use a single agent by default. Propose independent review or parallel investigat
 | Critical reviewer | Examines interpretations, assumptions, and competing explanations. |
 | Idea explorer | Develops hypotheses and explores implications. |
 
-Use the approved independent review setting. Assign roles according to the nature and complexity of the problem. The coordinator presents a coherent account of the findings to the researcher.
+Use the approved independent review setting. Assign roles according to the nature and complexity of the problem. In swarm mode, three to five workers investigate complementary perspectives and review each other's findings. Limit collaboration to two rounds. The coordinator allocates the shared investigation budget and manages the clue queue and research memory. The coordinator combines the findings, preserves important disagreements, and presents a coherent account to the researcher.
 
 ## Expected Output
 

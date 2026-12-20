@@ -98,7 +98,7 @@ Use existing tools when they help answer the question and the approved autonomy,
 - Use calculations, small worked examples, or visualizations to examine and explain mechanisms.
 - Consult technical sources or research papers when external evidence helps the investigation. Use the installed `cs-lit-review` skill if available and a deeper review of prior work or novelty is necessary. Use the host agent's skill interface.
 - If an experiment could resolve an important uncertainty, discuss its research question, design, expected outcomes, and feasibility. Implement and run proposed experiments with the researcher's authorization.
-- Use independent perspectives when the accepted independent review setting permits delegation and the tools are available. Use them to explore competing explanations or examine reasoning. Combine their findings into a coherent discussion.
+- Use delegation according to the accepted independent review setting and its limits in the settings reference. For swarm mode, coordinate independent investigation and mutual review. Combine the findings into a coherent discussion.
 
 ## Research Checkpoints
 

@@ -129,7 +129,21 @@ Choose compact for a narrow question. Choose standard for typical investigations
 | Off | 0 | A single agent handles the investigation. |
 | Reviewer | 1 | One independent reviewer examines interpretations, assumptions, and competing explanations. |
 | Parallel | 2–3 | Independent investigators examine distinct avenues. |
+| Swarm | 3–5 | Workers refine findings through independent investigation and mutual review. |
 
-Choose off by default. Propose a reviewer when independent scrutiny could materially improve a difficult interpretation. Propose parallel investigation when distinct avenues can benefit from separate perspectives. Select the specific number of investigators in the proposal when using parallel mode.
+Choose off by default. Propose a reviewer when independent scrutiny could materially improve a difficult interpretation. Propose parallel investigation when distinct avenues can benefit from separate perspectives. Propose swarm when a complex question benefits from interactions between different scientific perspectives.
 
-Use delegation only when it is available and the researcher accepts the setting. The depth, evidence, autonomy, and exploration limits apply to the combined work. Synthesize the findings for the researcher. The coordinating agent maintains the investigation queue and persistent memory.
+For parallel or swarm mode, include the specific worker limit in the proposal. The coordinating agent is separate from the workers. Select a mode and worker limit that the host supports. If delegation is unavailable or insufficient, propose a compatible mode.
+
+Use delegation only after the researcher accepts the settings. The depth, evidence, autonomy, and exploration limits apply to the combined work. Allocate investigation avenues and evidence checks among the coordinator and workers within the approved limits. Track their combined use. Each worker reports its findings, evidence, uncertainties, and checks used. Workers send proposed clues and findings to the coordinator. Only the coordinator updates the shared queue and persistent research state, according to the approved memory mode.
+
+### Swarm
+
+Use the host agent's delegation tools to coordinate up to two rounds of work with the approved worker limit of three to five. Include all workers started during the invocation in this limit. Workers receive the relevant context, their assigned question, and their investigation limits. Keep delegation under the coordinator's control.
+
+1. **Independent investigation.** Assign complementary perspectives, such as conceptual reasoning, examination of evidence, alternative explanations, and critical review. Request independent findings.
+2. **Mutual review.** If it would improve understanding, share relevant findings among workers. Ask them to examine conflicts, refine explanations, or assess new clues. Use peer communication if available. Otherwise, relay summaries through the coordinator.
+
+Reuse workers when the host permits further assignments. If this is unavailable, allocate worker slots for mutual review before starting the first round. Use only the remaining investigation budget in the second round. End collaboration earlier if the findings suffice or further work offers little value.
+
+Evaluate the findings according to the evidence and reasoning. Preserve important disagreements and uncertainty. Merge redundant clues and retain only those that satisfy the approved clue limit and admission criteria. Present one coherent explanation or discussion to the researcher.

@@ -98,9 +98,11 @@ Specify any preferences in natural language. Auto mode selects the remaining set
 | Memory | Read/write, read-only, off |
 | Response detail | Concise, normal, detailed |
 | Clue limit | Compact (2), standard (5), extended (8) |
-| Independent review | Off, reviewer, parallel |
+| Independent review | Off, reviewer, parallel, swarm |
 
 The [settings reference](references/invocation-settings.md) explains the selection criteria and investigation limits. The response length ranges are flexible to preserve technical accuracy and necessary explanations.
+
+Swarm mode uses three to five workers for up to two rounds of investigation and mutual review. The coordinator manages the shared investigation budget, clue queue, and memory. Swarm requires the researcher's approval and available delegation tools.
 
 ## Research memory
 
